@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --xp-max: 1000;
+}
+
+@layer base {
+  body {
+    @apply bg-retro-bg text-gray-100 font-sans antialiased relative;
+    background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 4px),
+      radial-gradient(circle at 25% 35%, rgba(99,102,241,0.15), transparent 60%),
+      radial-gradient(circle at 75% 65%, rgba(251,191,36,0.12), transparent 55%);
+    background-size: 4px 4px, 100% 100%, 100% 100%;
+  }
+
+  /* Light theme */
+  .theme-light body {
+    @apply text-gray-800;
+    background-color: #f5f5f5;
+    background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.05) 0, rgba(0,0,0,0.05) 1px, transparent 1px, transparent 4px),
+      radial-gradient(circle at 25% 35%, rgba(99,102,241,0.25), transparent 70%),
+      radial-gradient(circle at 75% 65%, rgba(251,191,36,0.28), transparent 65%);
+  }
+
+  .theme-light .hud-panel {
+    @apply bg-white border-gray-300;
+    box-shadow: 0 0 0 2px #e5e7eb, 0 0 0 4px #cbd5e1;
+  }
+
+  .theme-light .pixel-border {
+    box-shadow: 0 0 0 2px #e5e7eb, 0 0 0 4px #cbd5e1;
+  }
+}
+
+.theme-light a:hover { color: #d97706; }
+
+.theme-light .text-retro-accent { color: #d97706; }
+.theme-light .text-retro-accent2 { color: #4f46e5; }
+
+.theme-light button, .theme-light select, .theme-light input {
+  @apply border-gray-300;
+}
+
+:root, .theme-light {
+  --transition-theme: 150ms ease;
+}
+
+/* Alt accent (unlocked via skill) */
+.alt-accent .text-retro-accent { color: #ff8b3d !important; }
+.alt-accent .bg-retro-accent { background-color: #ff8b3d !important; }
+.alt-accent .outline-retro-accent { outline-color: #ff8b3d !important; }
+
+/* Glow effect for achievements / badges */
+.glow-badge .pixel-border, .glow-badge.pixel-border {
+  box-shadow: 0 0 8px 2px rgba(255,255,255,0.25), 0 0 0 2px #374151, 0 0 0 4px #111827;
+}
+
+/* Confetti+ flag adds more vivid colors */
+.confetti-plus canvas { filter: saturate(1.4) brightness(1.05); }
+
+html.theme-light, html.theme-light body, body { transition: background-color var(--transition-theme), color var(--transition-theme); }
+
+.pixel-border {
+  box-shadow: 0 0 0 2px #374151, 0 0 0 4px #111827, 0 0 10px 2px rgba(79,70,229,0.18), 0 0 14px 3px rgba(34,197,94,0.12);
+}
+
+.hud-panel {
+  @apply bg-retro-panel border border-gray-700 pixel-border;
+}
+
+.xp-toast-enter {
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* Retro display font utility for headings only */
+.retro-heading { font-family: var(--font-retro), ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; letter-spacing: 0.02em; }
+
+/* Gentle text glow for headings */
+.text-glow { text-shadow: 0 0 6px rgba(245, 215, 66, 0.35), 0 0 10px rgba(79, 70, 229, 0.25); }
+.theme-light .text-glow { text-shadow: 0 0 6px rgba(217, 119, 6, 0.25), 0 0 10px rgba(79, 70, 229, 0.18); }
+
+/* Hover sparkle (animated shimmer on pixel-border containers) */
+.sparkle-hover { position: relative; }
+.sparkle-hover::after {
+  content: "";
+  position: absolute; inset: -2px;
+  pointer-events: none;
+  border-radius: 6px;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.15) 20%, transparent 40%, transparent 60%, rgba(255,255,255,0.12) 80%, transparent 100%);
+  opacity: 0; transform: translateX(-20%);
+  transition: opacity 180ms ease, transform 600ms ease;
+}
+.sparkle-hover:hover::after { opacity: 1; transform: translateX(0%); }
+
+/* Slightly bump smaller text sizes globally for readability */
+.text-\[9px\] { font-size: 10px !important; }
+.text-\[10px\] { font-size: 11px !important; }
+.text-\[11px\] { font-size: 12px !important; }
+.text-xs { font-size: 0.8rem !important; } /* ~12.8px if base 16px */
+
+/* Badge/chip styling (e.g., NEW) with theme-aware contrast */
+.chip-new {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #374151;
+  background-color: #111827; /* dark */
+  color: #fff;
+  border-radius: 6px;
+}
+.theme-light .chip-new {
+  border-color: #f59e0b;
+  background-color: #fde68a; /* amber-200 */
+  color: #1f2937; /* gray-800 */
+}
+
+/* Light theme pixel-border glow tuning */
+.theme-light .pixel-border {
+  box-shadow: 0 0 0 2px #e5e7eb, 0 0 0 4px #cbd5e1, 0 0 10px 2px rgba(217,119,6,0.15), 0 0 14px 3px rgba(79,70,229,0.10);
+}
+
+/* Compact density tweaks */
+.density-compact .panel-root { padding: 6px; }
+.density-compact .panel-root .p-2 { padding: 6px; }
+.density-compact .panel-root input, .density-compact .panel-root select, .density-compact .panel-root button { padding-top: 2px; padding-bottom: 2px; }
+.density-compact .panel-root .text-\[10px\] { font-size: 10px !important; }
+
+/* Graph node hover lock toggle visibility */
+.node-hover-toggle { display: none; }
+svg .node-group:hover .node-hover-toggle { display: inline; }

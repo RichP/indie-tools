@@ -1,0 +1,39 @@
+{
+  "name": "indie-game-dev-tools-hub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "chart.js": "^4.5.1",
+    "framer-motion": "^12.34.3",
+    "gif-encoder-2": "^1.0.5",
+    "javascript-lp-solver": "^1.0.3",
+    "jszip": "^3.10.1",
+    "next": "^16.1.6",
+    "react": "19.2.4",
+    "react-chartjs-2": "^5.3.1",
+    "react-colorful": "^5.6.1",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.2.1",
+    "@types/node": "25.3.0",
+    "@types/react": "19.2.14",
+    "autoprefixer": "^10.4.14",
+    "eslint": "^9.39.3",
+    "eslint-config-next": "^16.1.6",
+    "postcss": "^8.4.24",
+    "tailwindcss": "^3.3.5",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "minimatch": "^10.2.1",
+    "tmp": "^0.2.4"
+  }
+}
